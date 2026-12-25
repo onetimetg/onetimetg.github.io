@@ -172,10 +172,10 @@ textarea{min-height:96px;resize:vertical}
         <textarea id="bio" name="bio" maxlength="120" placeholder="例：運動がはじめての方に、正しいフォームを1つずつ。きつすぎない内容で、続けられる形を一緒に考えます。"></textarea>
         <p class="count" id="bioCount">0 / 80</p><p class="err">80字までで入れてください</p></div>
       <div class="q" data-need="radio" data-key="photo"><span class="qt">一覧に出す写真<span class="req">必須</span></span>
+        <p class="help">顔が見える写真を載せます（イラスト・後ろ姿・顔が隠れた写真は載せられません）。指導歴1年以上の方は、身分証の顔と見比べる本人確認にも使います</p>
         <div class="choices col">
-          <label><input type="radio" name="photo" value="SNSの写真を使ってOK（運営が選んで確認します）">SNSの写真を使ってOK（運営が選んで確認します）</label>
-          <label><input type="radio" name="photo" value="LINEで送る">LINEで送る</label>
-          <label><input type="radio" name="photo" value="イラストにしたい">イラストにしたい</label>
+          <label><input type="radio" name="photo" value="SNSの写真を使ってOK（運営が選んで確認します）">SNSの顔が見える写真を使ってOK（運営が選んで確認します）</label>
+          <label><input type="radio" name="photo" value="LINEで送る">登録のあと、LINEで送る</label>
         </div><p class="err">1つ選んでください</p></div>
       <div class="q" data-need="radio" data-key="insurance"><span class="qt">賠償責任保険<span class="req">必須</span></span>
         <p class="help">入っていなくても登録できます。入っている方は、一覧に「保険加入」と出します</p>
@@ -195,8 +195,8 @@ textarea{min-height:96px;resize:vertical}
         <p class="help">取り決めに同意した人の名前として残します</p><input type="text" id="realName" name="realName" maxlength="40" autocomplete="name"><p class="err">本名を入れてください</p></div>
       <div class="q" data-need="email" data-key="email"><label for="email">メールアドレス<span class="req">必須</span></label>
         <p class="help">LINEで連絡がつかないときに使います</p><input type="email" id="email" name="email" maxlength="120" autocomplete="email"><p class="err">メールアドレスを正しく入れてください</p></div>
-      <div class="q" data-need="text" data-key="sns"><label for="sns">SNS（本人確認に使います）<span class="req">必須</span></label>
-        <p class="help">顔と、指導している様子が分かるもの。インスタなら @から、ほかはURLで</p><input type="text" id="sns" name="sns" maxlength="120" placeholder="@onetimetg"><p class="err">SNSを入れてください</p></div>
+      <div class="q" data-need="text" data-key="sns"><label for="sns">SNS（指導の様子を見るのに使います）<span class="req">必須</span></label>
+        <p class="help">指導している様子が分かるもの。インスタなら @から、ほかはURLで</p><input type="text" id="sns" name="sns" maxlength="120" placeholder="@onetimetg"><p class="err">SNSを入れてください</p></div>
       <div class="q" data-need="radio" data-key="exp"><span class="qt">パーソナルトレーナーとしての指導歴<span class="req">必須</span></span>
         <div class="choices col">
           <label><input type="radio" name="exp" value="3年以上">3年以上</label>
@@ -224,14 +224,16 @@ textarea{min-height:96px;resize:vertical}
       <table class="money">
         <tr><th>1回の料金</th><td>あなたが決めます。お客さんには、ジム代込みの総額で表示します</td></tr>
         <tr><th>掲載料</th><td><b>0円</b></td></tr>
-        <tr><th>手数料</th><td>指導が終わった予約1件ごとに、<b>料金の10%</b><br><span style="font-size:12px;color:var(--ink-sub)">予約が入らなければ、0円です</span></td></tr>
-        <tr><th>お金の受け取り方・時期</th><td>準備中です。決まったら、使い始める前にLINEでお知らせします</td></tr>
+        <tr><th>手数料</th><td>予約1件ごとに、<b>料金の10%</b>（キャンセル料が入ったときも、その10%。回数プランも同じ）<br><span style="font-size:12px;color:var(--ink-sub)">予約が入らなければ、0円です</span></td></tr>
+        <tr><th>お金の受け取り方</th><td>お客さんがカードで払い、手数料を引いた分があなたに自動で入ります。使うカード決済と入金の時期は、最初の予約が入る前にLINEでご案内します</td></tr>
+        <tr><th>キャンセル料</th><td>2日前まで0円／前日は料金の50%／当日と連絡なしは100%。手数料10%を引いた<b>90%があなた</b>に入ります</td></tr>
+        <tr><th>明細</th><td>PDFでLINEに送ります（ダウンロードできます）</td></tr>
         <tr><th>決まりを変えるとき</th><td>30日前までにLINEでお知らせします</td></tr>
       </table>
       <div class="calc" id="calc">料金を入れると、ここに例が出ます</div>
       <p class="note">受け取ったお金の確定申告などの税金は、ご自身で手続きしてください（個人事業主として指導します）。</p>
       <div class="agree" style="margin-top:16px" data-need="agree1">
-        <label><input type="checkbox" name="agree_money">お金のこと（掲載料0円・手数料は指導が終わった予約1件ごとに料金の10%）を確かめました</label>
+        <label><input type="checkbox" name="agree_money">お金のこと（掲載料0円・手数料は料金とキャンセル料の10%）を確かめました</label>
       </div>
       <div class="q" data-need="agreeMoney" data-key="agree_money" style="border:0;padding:0"><p class="err">チェックしてください</p></div>
     </section>
@@ -239,7 +241,7 @@ textarea{min-height:96px;resize:vertical}
     <!-- 4 -->
     <section class="card step" data-step="4" hidden>
       <h2>取り決めと同意</h2>
-      <p class="sub">ONETIMETGに載るトレーナーと運営の取り決め（第1版）です。最後まで読んでからチェックしてください。</p>
+      <p class="sub">ONETIMETGに載るトレーナーと運営の取り決め（第2版）です。最後まで読んでからチェックしてください。</p>
       <div class="terms" id="terms" tabindex="0">
         <h3>1. 運営の役割</h3>
         <ul><li>運営は、お客さんとトレーナーをつなぐ場所と、予約のしくみを用意します</li>
@@ -247,7 +249,7 @@ textarea{min-height:96px;resize:vertical}
           <li>指導の中身・値段・場所・受ける日時は、トレーナーが自分で決めます。運営が指示することはありません</li></ul>
         <h3>2. 載せる条件</h3>
         <ul><li>パーソナルトレーナーとしての指導歴が1年以上の方は、登録の内容で審査します（資格は問いません）。1年未満の方や、内容だけで決められないときは、15分のオンライン面談で決めます</li>
-          <li>本人確認は、顔と指導の様子が分かるSNSで行います。足りないときは、面談で顔写真つきの身分証を画面で見せていただきます（運営はコピーを取りません）</li>
+          <li>本人確認：指導歴1年以上の方は、登録のあと連絡用のLINEに「顔が見える掲載写真」と「顔写真つきの身分証1枚」（運転免許証・マイナンバーカードの表・パスポートのどれか）を送っていただきます。運営は名前・顔・有効期限だけを見て、確認したらすぐ消します。面談をする方は、面談で身分証を画面で見せていただきます（運営はコピーを取りません）</li>
           <li>教える場所は、個室のレンタルジム・自分のスタジオ、または外部のトレーナーの指導を認めているジムに限ります（出張・公園は今は受けていません）</li>
           <li>掲載が始まってから最初の3回は、お試し期間です。受けたお客さんの声を見ながら、一緒に進めます</li>
           <li>載せないときは、その理由をお伝えします</li>
@@ -255,21 +257,25 @@ textarea{min-height:96px;resize:vertical}
         <h3>3. 料金と手数料</h3>
         <table><tr><td>1回の料金</td><td>トレーナーが決める。お客さんには場所代（ジム代）込みの総額で表示</td></tr>
           <tr><td>掲載料</td><td>0円</td></tr>
-          <tr><td>手数料</td><td>指導が終わった予約1件ごとに、料金の10%</td></tr>
-          <tr><td>お客さん都合のキャンセル料</td><td>分け方は、決まりしだいお知らせ</td></tr>
-          <tr><td>お金の受け取り方・時期</td><td>決まりしだい、使い始める前にLINEでお知らせ（受け取りの口座は、本人名義のものをそのときに伺います）</td></tr></table>
-        <ul><li>手数料や受け取り方を変えるときは、30日前までにLINEで知らせます。受け取りのたびに、予約の数・料金・手数料・受け取る金額が分かる明細を送ります</li>
+          <tr><td>手数料</td><td>予約1件ごとに、料金の10%。回数プランも同じ10%</td></tr>
+          <tr><td>お客さん都合のキャンセル料</td><td>手数料10%を引いた90%がトレーナーに入る</td></tr>
+          <tr><td>お金の受け取り方</td><td>お客さんがカードで払い、手数料を引いた分がトレーナーに自動で入る。使うカード決済と入金の時期は、最初の予約が入る前にLINEでご案内（受け取りの登録は、本人名義でしていただきます）</td></tr></table>
+        <ul><li>手数料や受け取り方を変えるときは、30日前までにLINEで知らせます。受け取りのたびに、予約の数・料金・手数料・受け取る金額が分かる明細を、PDFでLINEに送ります</li>
+          <li>回数プランは、作りたいトレーナーが自分で作れます。内容と値段は、載せる前に運営に知らせてください</li>
           <li>トレーナーは個人事業主として指導をします。確定申告や消費税などの税金は、トレーナーが自分で手続きします</li></ul>
         <h3>4. 予約の受け方</h3>
-        <ul><li>空いている日時は、トレーナーが自分で出します。予約できるのは明後日以降です</li>
-          <li>予約が入ったら、LINEのボタンで「受ける」か「お断り」を選びます。最初から「自動で確定」にもできます</li>
+        <ul><li>空いている日時は、トレーナーが自分で出します。お客さんが予約できるのは、明後日から30日先までです</li>
+          <li>予約が入ったら、ジムをおさえてから、LINEのボタンで「受ける」を押します（受けられないときは「お断り」）。最初から「自動で確定」にもできます</li>
           <li>24時間たっても確定しないときは、予約は取り消しになります</li>
-          <li>確定のときは、日時・場所・お客さんの名前・料金を書いたお知らせがLINEに届きます</li></ul>
+          <li>確定のときは、日時・場所・お客さんの名前・料金を書いたお知らせがLINEに届きます</li>
+          <li>確定したら、ジムの場所と、当日つながる連絡先（LINE・インスタ・電話のどれか）をお客さんにお知らせします</li>
+          <li>日時の変更は、2日前の23:59までなら無料で受けます</li></ul>
         <h3>5. キャンセル・遅刻</h3>
-        <table><tr><td>お客さん（前日の23:59まで）</td><td>キャンセル料なし</td></tr>
-          <tr><td>お客さん（当日・連絡なし）</td><td>料金の50%をキャンセル料として受け取る（分け方は3.のとおり）</td></tr>
+        <table><tr><td>お客さん（2日前の23:59まで）</td><td>キャンセル料なし</td></tr>
+          <tr><td>お客さん（前日）</td><td>料金の50%をキャンセル料として受け取る</td></tr>
+          <tr><td>お客さん（当日・連絡なし）</td><td>料金の100%をキャンセル料として受け取る（分け方は3.のとおり）</td></tr>
           <tr><td>トレーナー</td><td>分かった時点ですぐ運営とお客さんに連絡する。お客さんが払った分はすべて返す</td></tr></table>
-        <ul><li>トレーナーの都合のキャンセルが続くとき（目安：3か月に2回）は、掲載を一時止めることがあります</li>
+        <ul><li>トレーナーの都合のキャンセルが続くときは、運営が事情を聞きます</li>
           <li>トレーナーが遅れたときは、お客さんの時間を短くしないでください</li></ul>
         <h3>6. 当日の指導</h3>
         <ul><li>指導は、一覧に載っているトレーナー本人がしてください。ほかの人に代わってもらうことはできません</li>
@@ -280,11 +286,9 @@ textarea{min-height:96px;resize:vertical}
         <h3>7. 勧誘のルール</h3>
         <ul><li>ONETIMETGは、まずは1回から始める場所です。続けるかどうかは、お客さんが決めます</li>
           <li>回数のプランなどの案内は、お客さんから聞かれたときか、合いそうなときに1回だけにしてください。断られたら、もう案内しないでください</li></ul>
-        <h3>8. 運営を通さない取引の禁止</h3>
-        <ul><li>ONETIMETGで知り合ったお客さんと、運営を通さずに予約やお金のやりとりをしないでください。続けての予約も、ONETIMETGから受けてください</li>
-          <li>この決まりは、そのお客さんの最初の予約から12か月続きます</li>
-          <li>お客さんから直接の取引を持ちかけられたときは、ONETIMETGからの予約をお願いしてください。持ちかけられたことは、7日以内に運営のLINEに知らせてください</li>
-          <li>守られなかったときは、本来の手数料と、違約金（運営を通さなかった取引1件につき5万円）を払っていただき、掲載を止めることがあります。この決まりは、掲載をやめたあとも続きます</li></ul>
+        <h3>8. ほかの集客・直接の予約</h3>
+        <ul><li>ONETIMETGのほかで、自分でお客さんを集めてもかまいません</li>
+          <li>ONETIMETGで知り合ったお客さんから、直接予約を受けることも禁止しません。その予約には、運営のサポート（カード払い・キャンセル料・リマインド・カルテ）はつきません</li></ul>
         <h3>9. してはいけないこと</h3>
         <ul><li>お客さんがいやな思いをすること（乱暴な言葉・体や性についてのいやがらせ・つきまといなど）</li>
           <li>診断や治療など、医療にあたること</li>
@@ -306,10 +310,11 @@ textarea{min-height:96px;resize:vertical}
           <li>賠償責任保険への加入は自由ですが、入ることを強くすすめます。入っている方は、一覧に「保険加入」と表示します。期限が切れたら表示を外します</li>
           <li>事故やケガが起きたときは、すぐに運営のLINEに連絡してください。運営も間に入って、お客さんとのやりとりを手伝います</li></ul>
         <h3>13. 掲載の停止・やめるとき</h3>
-        <ul><li>トレーナーは、いつでも掲載をやめられます。確定している予約は、そのまま指導するか、お客さんに連絡して取り消してください</li>
+        <ul><li>トレーナーは、運営に伝えればいつでも掲載をやめられます。確定している予約は、そのまま指導するか、お客さんに連絡して取り消してください</li>
           <li>この取り決めが守られないときや、お客さんから重い苦情があったときは、注意 → 一時停止 → 掲載終了 の順で対応します。止めるときは、その理由をお伝えします</li>
           <li>運営から14日以上連絡が取れないときは、掲載を一時止めます</li>
-          <li>やめたあとも、最後の精算はきちんと行います。8.と10.の決まりは続きます</li></ul>
+          <li>やめたあとも、最後の精算はきちんと行います。10.の決まりは続きます</li>
+          <li>やめた方の情報は5年間、外に出さずに保管し、そのあと消します（お金の記録など、法律でもっと長く残すと決まっているものは、その期間）</li></ul>
         <h3>14. 反社会的勢力でないこと</h3>
         <p>トレーナーは、暴力団などの反社会的勢力ではなく、関わりもないことを約束してください。分かったときは、すぐに掲載を終わりにします。</p>
         <h3>15. この取り決めを変えるとき</h3>
@@ -322,11 +327,11 @@ textarea{min-height:96px;resize:vertical}
           <li>この取り決めの一部が法律で無効になっても、ほかの部分はそのまま有効です</li>
           <li>この取り決めにないことが起きたときは、運営とトレーナーで話し合って決めます</li></ul>
         <h3>18. 連絡先・運営者</h3>
-        <p>ONETIMETG 運営（本田人流・個人で運営）。連絡はLINEで受けます（登録のあとに案内します）。返事は24時間以内を目安にします。住所は、お問い合わせいただければお知らせします。</p>
-        <p class="pending">第1版です。お金の受け取り方・時期、キャンセル料の分け方、直接の取引を禁止する期間（今は12か月）、掲載を止める目安（今は3か月に2回）は、決まりしだい第2版としてLINEでお知らせし、あらためて確かめていただきます。</p>
+        <p>ONETIMETG 運営。連絡はLINEで受けます（登録のあとに案内します）。返事は24時間以内を目安にします。住所は、お問い合わせいただければお知らせします。</p>
+        <p style="margin-top:14px;font-size:13px;color:var(--ink-sub)">2026年12月25日 第2版。内容を変えるときは、15.のとおり30日前までにLINEでお知らせします。</p>
       </div>
       <div class="agree" style="margin-top:12px">
-        <label><input type="checkbox" name="agree_terms">「掲載の取り決め（第1版）」を読んで、同意します</label>
+        <label><input type="checkbox" name="agree_terms">「掲載の取り決め（第2版）」を読んで、同意します</label>
         <label><input type="checkbox" name="agree_hansha">反社会的勢力ではなく、関わりもありません</label>
         <label><input type="checkbox" name="agree_true">書いた内容にうそはありません</label>
       </div>
@@ -352,7 +357,8 @@ textarea{min-height:96px;resize:vertical}
         <a class="btn line" id="lineAdd" href="#" target="_blank" rel="noopener" style="margin-top:10px">LINEで友だち追加する</a></li>
       <li><b>② 登録番号を送る</b>このボタンで、番号が入った状態でトークが開きます。送るとLINEとつながり、登録の控えが届きます。
         <a class="btn accent" id="lineSend" href="#" target="_blank" rel="noopener" style="margin-top:10px">登録番号をLINEで送る</a></li>
-      <li><b>③ 審査を待つ</b><span id="guideText">2〜3日で、LINEに結果をお送りします。</span></li>
+      <li id="idStep"><b>③ 写真と身分証をLINEで送る</b>同じトークに、次の2枚を送ってください。<br>・一覧に載せる、顔が見える写真<br>・顔写真つきの身分証1枚（運転免許証・マイナンバーカードの表・パスポートのどれか）<br><span style="font-size:13px;color:var(--ink-sub)">身分証は名前・顔・有効期限だけを見て、確認したらすぐ消します。マイナンバーカードの裏（番号の面）は送らないでください。</span></li>
+      <li><b id="waitTitle">④ 審査を待つ</b><span id="guideText">2〜3日で、LINEに結果をお送りします。</span></li>
     </ol>
     <details style="text-align:left"><summary style="cursor:pointer;font-size:13px;font-weight:700">送った内容を見る</summary>
       <div class="copy" id="copy"></div>
@@ -492,16 +498,20 @@ function done(r,d){
   document.getElementById('lineAdd').href=r.lineAdd||FALLBACK_LINE;
   const send=document.getElementById('lineSend');
   if(r.lineSend)send.href=r.lineSend; else{send.href=r.lineAdd||FALLBACK_LINE;send.textContent='LINEを開いて「登録番号 '+r.code+'」と送る';}
-  document.getElementById('guideText').textContent=r.guide==='面談する'
-    ?'指導歴1年未満の方は、15分のオンライン面談をしてから決めます。LINEで日時を相談させてください。'
-    :'2〜3日で、LINEに結果をお送りします。面談はありません。';
+  const meet=r.guide==='面談する';
+  document.getElementById('idStep').hidden=meet;
+  document.getElementById('waitTitle').textContent=meet?'③ 審査を待つ':'④ 審査を待つ';
+  document.getElementById('guideText').textContent=meet
+    ?'指導歴1年未満の方は、15分のオンライン面談をしてから決めます。LINEで日時を相談させてください。身分証は面談のときに画面で見せてください。'
+    :'写真と身分証が届いてから、2〜3日でLINEに結果をお送りします。面談はありません。';
   const now=new Date();
   const text=['ONETIMETG トレーナー登録の控え','登録番号：'+r.code,'送った日時：'+now.toLocaleString('ja-JP'),'',
     '一覧に出す名前：'+d.name,'エリア：'+d.area,'教える場所：'+d.place+'（'+d.placeName+'）','60分の料金：'+d.price+'円（ジム代込み）',
     '得意なこと：'+d.skills.concat(d.skillOther?['その他：'+d.skillOther]:[]).join('、'),'空きやすい時間：'+d.times.join('、'),'紹介文：'+d.bio,
     '写真：'+d.photo,'賠償責任保険：'+d.insurance+(d.insuranceName?'（'+d.insuranceName+'）':''),'',
     '本名：'+d.realName,'メール：'+d.email,'SNS：'+d.sns,'指導歴：'+d.exp+(d.cert?'／'+d.cert:''),'確定のしかた：'+d.confirm,'',
-    '同意したこと：掲載の取り決め（第1版）／お金のこと（掲載料0円・指導が終わった予約1件ごとに料金の10%）／反社会的勢力でない／うそがない'].join('\n');
+    '同意したこと：掲載の取り決め（第2版）／お金のこと（掲載料0円・手数料は料金とキャンセル料の10%）／反社会的勢力でない／うそがない',
+    '',meet?'本人確認：面談のときに身分証を画面で見せる':'本人確認：連絡用のLINEに、顔が見える写真と顔写真つきの身分証1枚を送る（確認したら運営が消します）'].join('\n');
   document.getElementById('copy').textContent=text;
   document.getElementById('save').onclick=()=>{
     const a=document.createElement('a');
