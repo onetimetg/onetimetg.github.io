@@ -80,7 +80,7 @@ function fail(m){$('loading').hidden=true;$('err').textContent=m;$('err').hidden
     $('did').textContent=k.did;
     $('good').innerHTML=k.good.map(s=>'<li>'+esc(s)+'</li>').join('');$('goodBox').hidden=!k.good.length;
     $('fix').innerHTML=k.fix.map(s=>'<li>'+esc(s)+'</li>').join('');$('fixBox').hidden=!k.fix.length;
-    const now=[k.body&&('体：'+k.body),k.level&&('トレーニング：'+k.level)].filter(Boolean).join('\n');
+    const now=[k.body&&('体で気になるところ：'+k.body),k.level&&('トレーニング：'+k.level)].filter(Boolean).join('\n');
     $('now').textContent=now;$('nowBox').hidden=!now;
     const st=[['説明',k.setsumei],['強さ',k.tsuyosa],['会話',k.kaiwa]].filter(x=>x[1]);
     $('style').innerHTML=st.map(x=>'<span><b>'+x[0]+'</b>'+esc(x[1])+'</span>').join('');$('styleBox').hidden=!st.length;

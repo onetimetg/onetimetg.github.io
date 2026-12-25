@@ -63,16 +63,16 @@ textarea{min-height:84px;resize:vertical}
   <div id="view" hidden>
     <h1>カルテを書く</h1>
     <p class="meta" id="who"></p>
-    <p class="lead">やったことの記録です。だいたいでOK。運営が読んでから、お客さんのLINEに届きます（「次のトレーナーへ」はお客さんには見せません）。</p>
+    <p class="lead">やったことの記録です。だいたいでOK。運営が読んでから、お客さんのLINEに届きます。書いたことは、お客さんも次のトレーナーも読みます。</p>
     <div class="memo" id="memo" hidden></div>
     <p class="msg" id="locked"></p>
 
     <form id="f" novalidate>
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <section class="card">
-        <div class="q"><label for="body"><span class="num">2</span>体の今の状態<span class="opt">任意</span></label>
+        <div class="q"><label for="body"><span class="num">2</span>体で気になるところ<span class="opt">任意</span></label>
           <div class="hint" id="checkHint" hidden></div>
-          <p class="help">確認シートの答え＋当日に聞いたこと（例：右ひざに少し違和感、寝不足）</p>
+          <p class="help">事前の問診の答えと、当日お客さんから聞いたこと（例：右ひざに少し違和感、寝不足）</p>
           <textarea id="body" name="body" maxlength="400"></textarea></div>
         <div class="q"><label for="level"><span class="num">3</span>トレーニングの今の状態<span class="opt">任意</span></label>
           <p class="help">経験とレベル（例：ジムは自己流で半年。スクワットのしゃがみが浅い）</p>
@@ -98,10 +98,7 @@ textarea{min-height:84px;resize:vertical}
           <div class="sub3"><b>説明</b><div class="choices" data-name="setsumei"></div></div>
           <div class="sub3"><b>強さ</b><div class="choices" data-name="tsuyosa"></div></div>
           <div class="sub3"><b>会話</b><div class="choices" data-name="kaiwa"></div></div></div>
-        <div class="q"><label for="toNext"><span class="num">9</span>次のトレーナーへ<span class="opt">任意</span></label>
-          <p class="help">気をつけてほしいこと／次にやるといいこと（お客さんには見せません）</p>
-          <textarea id="toNext" name="toNext" maxlength="400"></textarea></div>
-        <div class="q" data-need="next"><span class="qt"><span class="num">10</span>これからのおすすめ<span class="req">1つ</span></span>
+        <div class="q" data-need="next"><span class="qt"><span class="num">9</span>これからのおすすめ<span class="req">1つ</span></span>
           <div class="choices" data-name="next"></div><p class="err">1つ選んでください</p></div>
       </section>
 
@@ -124,9 +121,9 @@ $('back').href='client.html?k='+k;
 const val=n=>(f.elements[n]&&f.elements[n].value||'').trim();
 const pick=n=>{const el=f.querySelector('[name="'+n+'"]:checked');return el?el.value:'';};
 const list=n=>[...f.querySelectorAll('[name="'+n+'"]')].map(x=>x.value.trim()).filter(Boolean);
-function data(){return{type:'karte',k,website:val('website'),body:val('body'),level:val('level'),goal:val('goal'),did:val('did'),good:list('good'),fix:list('fix'),setsumei:pick('setsumei'),tsuyosa:pick('tsuyosa'),kaiwa:pick('kaiwa'),toNext:val('toNext'),next:pick('next')};}
+function data(){return{type:'karte',k,website:val('website'),body:val('body'),level:val('level'),goal:val('goal'),did:val('did'),good:list('good'),fix:list('fix'),setsumei:pick('setsumei'),tsuyosa:pick('tsuyosa'),kaiwa:pick('kaiwa'),toNext:'',next:pick('next')};}
 function fill(d){
-  ['body','level','goal','did','toNext'].forEach(n=>{if(d[n])f.elements[n].value=d[n];});
+  ['body','level','goal','did'].forEach(n=>{if(d[n])f.elements[n].value=d[n];});
   ['good','fix'].forEach(n=>{const ins=f.querySelectorAll('[name="'+n+'"]');(d[n]||[]).forEach((v,i)=>{if(ins[i])ins[i].value=v;});});
   ['setsumei','tsuyosa','kaiwa','next'].forEach(n=>{const el=f.querySelector('[name="'+n+'"][value="'+d[n]+'"]');if(el)el.checked=true;});
 }
