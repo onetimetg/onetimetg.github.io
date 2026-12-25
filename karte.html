@@ -72,7 +72,7 @@ function fail(m){$('loading').hidden=true;$('err').textContent=m;$('err').hidden
 (async()=>{
   if(!c)return fail('URLが正しくありません。LINEに届いたURLから開いてください。');
   try{
-    const r=await (await fetch(ENTRY_URL+'?c='+encodeURIComponent(c))).json();
+    const r=await (await fetch(ENTRY_URL+'?ct='+encodeURIComponent(c))).json();
     if(!r.ok)return fail(r.error||'開けませんでした');
     const k=r.karte;
     $('meta').textContent=[k.date,'担当：'+k.trainer].filter(Boolean).join('／');
