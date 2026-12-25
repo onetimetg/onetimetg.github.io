@@ -116,8 +116,7 @@ textarea{min-height:80px;resize:vertical}
         <p class="help">例：1/10</p><input type="text" id="day" name="day" maxlength="30"></div>
       <div class="q" data-need="minor"><span class="qt">年齢<span class="req">必須</span></span>
         <div class="choices"><label><input type="radio" name="age" value="18歳以上">18歳以上</label><label><input type="radio" name="age" value="18歳未満">18歳未満</label></div>
-        <input type="text" name="guardian" id="guardian" maxlength="40" placeholder="保護者の名前" style="margin-top:10px" hidden>
-        <p class="err">選んでください（18歳未満の方は、保護者の名前も）</p></div>
+        <p class="err">ONETIMETGは、18歳以上の方だけが受けられます。18歳未満の方は、LINEで運営にご連絡ください</p></div>
       <div class="q" style="padding-bottom:0"><span class="qt">当てはまるものに「はい」をつけてください<span class="req">全部</span></span></div>
       <div id="yn"></div>
       <div class="warn" id="doctor" hidden><b>1〜4・6に「はい」がある方へ</b><br>受ける前に、かかりつけの医師に「パーソナルトレーニングを受けてよいか」を確かめてください。トレーナーは無理のないメニューにしますが、医師の判断の代わりにはなりません。</div>
@@ -155,7 +154,6 @@ textarea{min-height:80px;resize:vertical}
       <div class="agree">
         <label><input type="checkbox" name="agree_read">「読んでほしいこと」を読み、理解して同意します</label>
         <label><input type="checkbox" name="agree_terms">利用規約とプライバシーポリシーに同意します</label>
-        <label id="agreeGuardian" hidden><input type="checkbox" name="agree_guardian">保護者が同意しています</label>
       </div>
       <div class="q" data-need="agree" style="border:0;padding:0"><p class="err">チェックしてください</p></div>
       <p class="note">「同意して送る」を押すと、この内容に同意したことになります。体のことは「気をつけて扱う情報」として、運営と担当トレーナーだけが見ます。</p>
@@ -208,20 +206,18 @@ const answers=()=>QS.map((_,i)=>pick('q'+i));
 function refresh(){
   QS.forEach((q,i)=>{const box=f.querySelector('.yn[data-i="'+i+'"] .more');if(box)box.hidden=pick('q'+i)!=='はい';});
   document.getElementById('doctor').hidden=!DOCTOR.some(i=>pick('q'+i)==='はい');
-  const minor=pick('age')==='18歳未満';
-  document.getElementById('guardian').hidden=!minor;
-  document.getElementById('agreeGuardian').hidden=!minor;
+  f.querySelector('[data-need="minor"]').classList.toggle('bad',pick('age')==='18歳未満');
 }
 function checkStep(i){
   let ok=true;const bad=[];
   if(i===0){
     const qn=f.querySelector('[data-need="text"]');const a=!!val('name');qn.classList.toggle('bad',!a);if(!a)bad.push(qn);
-    const qm=f.querySelector('[data-need="minor"]');const m=!!pick('age')&&(pick('age')!=='18歳未満'||!!val('guardian'));qm.classList.toggle('bad',!m);if(!m)bad.push(qm);
+    const qm=f.querySelector('[data-need="minor"]');const m=pick('age')==='18歳以上';qm.classList.toggle('bad',!m);if(!m)bad.push(qm);
     QS.forEach((_,j)=>{const row=f.querySelector('.yn[data-i="'+j+'"]');const y=!!pick('q'+j);row.classList.toggle('bad',!y);if(!y)bad.push(row);});
   }
   if(i===2){
     const qa=f.querySelector('[data-need="agree"]');
-    const a=f.elements.agree_read.checked&&f.elements.agree_terms.checked&&(pick('age')!=='18歳未満'||f.elements.agree_guardian.checked);
+    const a=f.elements.agree_read.checked&&f.elements.agree_terms.checked;
     qa.classList.toggle('bad',!a);if(!a)bad.push(qa);
   }
   if(bad.length){ok=false;bad[0].scrollIntoView({behavior:'smooth',block:'center'});}
@@ -248,10 +244,9 @@ document.getElementById('next').onclick=()=>{
 async function submit(){
   const btn=document.getElementById('next'),err=document.getElementById('formerr');
   btn.disabled=true;btn.textContent='送っています…';
-  const minor=pick('age')==='18歳未満';
-  const d={type:'check_sheet',website:val('website'),name:val('name'),booking:BOOKING,day:val('day'),minor,guardian:val('guardian'),
+  const d={type:'check_sheet',website:val('website'),name:val('name'),booking:BOOKING,day:val('day'),minor:false,guardian:'',
     q:answers(),q5:val('x5'),q7:val('x7'),q8:val('x8'),emName:val('emName'),emRel:val('emRel'),emTel:val('emTel'),from:params.get('from')||'',
-    agree:{read:f.elements.agree_read.checked,terms:f.elements.agree_terms.checked,guardian:f.elements.agree_guardian.checked}};
+    agree:{read:f.elements.agree_read.checked,terms:f.elements.agree_terms.checked,guardian:false}};
   try{
     const res=await fetch(ENTRY_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
     const r=await res.json();
